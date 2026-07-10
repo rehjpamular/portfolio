@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Regine Pamular-Bolaños — E-commerce Operations & Shopify Specialist</title>
+<meta name="description" content="E-commerce operations specialist with 8 years of experience running Shopify stores and multi-channel marketplaces — listings, inventory, order flows, and conversion.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F1EEE6;
+    --paper-2:#E8E4D8;
+    --ink:#171D18;
+    --muted:#5E625A;
+    --accent:#1E5E3E;
+    --accent-soft:#2C7A50;
+    --line:#D5D1C4;
+    --dark:#122019;
+    --dark-line:#2A3B31;
+    --paper-dim:#C9C9BE;
+    --maxw:1120px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',system-ui,sans-serif;
+    font-size:17px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 32px}
+
+  /* ---------- type utilities ---------- */
+  .mono{font-family:'JetBrains Mono',monospace}
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:.72rem;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--accent);
+    display:inline-block;
+  }
+  h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;line-height:1.04;letter-spacing:-.015em;font-weight:700}
+
+  /* ---------- nav ---------- */
+  .nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(241,238,230,.82);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:var(--maxw);margin:0 auto;padding:16px 32px;
+    display:flex;align-items:center;justify-content:space-between;gap:24px;
+  }
+  .brand{font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:1rem;letter-spacing:-.01em}
+  .brand span{color:var(--accent)}
+  .nav-links{display:flex;gap:28px;align-items:center}
+  .nav-links a{font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--muted);transition:color .2s}
+  .nav-links a:hover{color:var(--ink)}
+  .nav-cta{
+    font-family:'JetBrains Mono',monospace;font-size:.78rem;
+    border:1px solid var(--ink);border-radius:100px;padding:8px 16px;
+    color:var(--ink);transition:background .2s,color .2s;
+  }
+  .nav-cta:hover{background:var(--ink);color:var(--paper)}
+  .nav-toggle{display:none}
+
+  /* ---------- hero ---------- */
+  .hero{padding:96px 0 56px}
+  .hero .eyebrow{margin-bottom:28px}
+  .hero h1{
+    font-size:clamp(2.7rem,6.4vw,5.1rem);
+    max-width:14ch;
+    margin-bottom:28px;
+  }
+  .hero h1 em{font-style:normal;color:var(--accent)}
+  .hero-sub{
+    font-size:clamp(1.05rem,1.6vw,1.28rem);
+    color:var(--muted);
+    max-width:56ch;
+    line-height:1.55;
+  }
+  .stats{
+    display:flex;flex-wrap:wrap;gap:48px;margin-top:56px;
+    padding-top:36px;border-top:1px solid var(--line);
+  }
+  .stat .num{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:2.4rem;line-height:1;letter-spacing:-.02em}
+  .stat .lab{font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:10px}
+
+  /* ---------- channels ticker (signature) ---------- */
+  .ticker{
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    background:var(--paper-2);
+    overflow:hidden;white-space:nowrap;
+    padding:16px 0;margin-top:64px;
+  }
+  .ticker-label{
+    font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--muted);
+    padding:0 32px 10px;
+  }
+  .ticker-track{display:inline-flex;gap:0;animation:scroll 46s linear infinite;will-change:transform}
+  .ticker:hover .ticker-track{animation-play-state:paused}
+  .ticker-item{
+    font-family:'JetBrains Mono',monospace;font-size:.92rem;color:var(--ink);
+    padding:0 26px;display:inline-flex;align-items:center;gap:26px;
+  }
+  .ticker-item::after{content:"/";color:var(--accent);opacity:.5}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* ---------- sections ---------- */
+  section{padding:96px 0}
+  .sec-head{margin-bottom:56px;max-width:60ch}
+  .sec-head h2{font-size:clamp(1.9rem,3.6vw,2.7rem);margin:16px 0 18px}
+  .sec-head p{color:var(--muted);font-size:1.08rem}
+
+  /* about */
+  .about-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:72px;align-items:start}
+  .about-grid .lead{font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(1.5rem,2.6vw,2rem);line-height:1.22;letter-spacing:-.01em}
+  .about-body p{color:var(--muted);margin-bottom:20px;font-size:1.08rem}
+  .about-body p:last-child{margin-bottom:0}
+  .about-body strong{color:var(--ink);font-weight:600}
+
+  /* selected work */
+  .work-list{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+  .work-item{
+    display:grid;grid-template-columns:auto 1fr auto;gap:32px;align-items:baseline;
+    padding:32px 0;border-bottom:1px solid var(--line);
+    transition:padding-left .3s ease;
+  }
+  .work-item:hover{padding-left:12px}
+  .work-idx{font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--accent);padding-top:6px}
+  .work-main h3{font-size:1.5rem;margin-bottom:8px;display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .live-dot{font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);border:1px solid var(--accent);border-radius:100px;padding:3px 9px}
+  .work-main p{color:var(--muted);max-width:64ch;margin-bottom:14px}
+  .work-tags{display:flex;flex-wrap:wrap;gap:8px}
+  .tag{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--muted);background:var(--paper-2);border:1px solid var(--line);border-radius:4px;padding:4px 9px}
+  .work-links{display:flex;flex-direction:column;gap:8px;text-align:right;padding-top:4px}
+  .work-links a{font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--accent);white-space:nowrap;transition:opacity .2s}
+  .work-links a:hover{opacity:.6}
+  .work-links a::after{content:" ↗";opacity:.6}
+
+  .also{margin-top:36px;font-family:'JetBrains Mono',monospace;font-size:.85rem;color:var(--muted)}
+  .also strong{color:var(--ink);font-weight:500}
+
+  /* case study (dark) */
+  .case{background:var(--dark);color:var(--paper);border-radius:8px;padding:clamp(40px,6vw,72px);margin-top:8px}
+  .case .eyebrow{color:#7CC79C}
+  .case h3{color:var(--paper);font-size:clamp(1.7rem,3vw,2.3rem);margin:18px 0 24px;max-width:20ch}
+  .case p{color:var(--paper-dim);max-width:66ch;font-size:1.1rem;margin-bottom:32px}
+  .case-links{display:flex;flex-wrap:wrap;gap:14px}
+  .case-links a{
+    font-family:'JetBrains Mono',monospace;font-size:.82rem;
+    border:1px solid var(--dark-line);border-radius:100px;padding:10px 18px;
+    color:var(--paper);transition:background .2s,border-color .2s;
+  }
+  .case-links a:hover{background:#7CC79C;color:var(--dark);border-color:#7CC79C}
+
+  /* operations experience */
+  .exp{border-top:1px solid var(--line)}
+  .exp-item{padding:36px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr 1.3fr;gap:48px}
+  .exp-role{font-family:'JetBrains Mono',monospace;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+  .exp-item h3{font-size:1.45rem;margin-bottom:14px}
+  .exp-item h3 a{color:var(--accent);font-family:'JetBrains Mono',monospace;font-size:.78rem;font-weight:400;margin-left:6px}
+  .exp-item h3 a::after{content:" ↗"}
+  .exp-platforms{display:flex;flex-wrap:wrap;gap:7px}
+  .exp-desc p{color:var(--muted);margin-bottom:16px}
+  .exp-desc p:last-child{margin-bottom:0}
+  .exp-desc strong{color:var(--ink);font-weight:600}
+
+  /* capabilities */
+  .caps{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  .cap{background:var(--paper);padding:32px 28px}
+  .cap .cn{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--accent);margin-bottom:14px}
+  .cap h3{font-size:1.15rem;margin-bottom:10px;letter-spacing:-.01em}
+  .cap p{color:var(--muted);font-size:.96rem}
+
+  /* toolbox */
+  .tools{margin-top:64px}
+  .tools .eyebrow{margin-bottom:22px}
+  .tool-tags{display:flex;flex-wrap:wrap;gap:9px}
+  .tool-tags span{font-family:'JetBrains Mono',monospace;font-size:.82rem;color:var(--ink);background:var(--paper-2);border:1px solid var(--line);border-radius:5px;padding:6px 12px}
+
+  /* contact (dark) */
+  .contact{background:var(--dark);color:var(--paper)}
+  .contact .eyebrow{color:#7CC79C}
+  .contact h2{color:var(--paper);font-size:clamp(2rem,4vw,3.2rem);margin:20px 0 24px;max-width:16ch}
+  .contact p{color:var(--paper-dim);max-width:52ch;font-size:1.12rem;margin-bottom:44px}
+  .contact-grid{display:flex;flex-wrap:wrap;gap:14px}
+  .contact-grid a{
+    font-family:'JetBrains Mono',monospace;font-size:.9rem;
+    border:1px solid var(--dark-line);border-radius:8px;padding:16px 22px;
+    color:var(--paper);transition:background .2s,border-color .2s,transform .2s;
+    display:flex;flex-direction:column;gap:4px;min-width:200px;
+  }
+  .contact-grid a:hover{background:#182b21;border-color:#7CC79C;transform:translateY(-2px)}
+  .contact-grid a small{color:#7CC79C;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase}
+  .contact-grid a b{font-weight:500;font-size:.95rem}
+
+  footer{background:var(--dark);color:var(--paper-dim);border-top:1px solid var(--dark-line);padding:32px 0}
+  .foot-inner{max-width:var(--maxw);margin:0 auto;padding:0 32px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-family:'JetBrains Mono',monospace;font-size:.76rem}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- responsive ---------- */
+  @media(max-width:860px){
+    body{font-size:16px}
+    .wrap{padding:0 22px}
+    .nav-inner{padding:14px 22px}
+    .nav-links{display:none}
+    .about-grid{grid-template-columns:1fr;gap:32px}
+    .work-item{grid-template-columns:auto 1fr;gap:18px}
+    .work-links{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;text-align:left;margin-top:8px}
+    .exp-item{grid-template-columns:1fr;gap:16px}
+    .caps{grid-template-columns:1fr}
+    section{padding:72px 0}
+    .stats{gap:32px}
+    .stat .num{font-size:2rem}
+  }
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .ticker-track{animation:none;transform:translateX(0)}
+    .reveal{opacity:1;transform:none;transition:none}
+  }
+  a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top">Regine Pamular-Bolaños<span>.</span></a>
+    <div class="nav-links">
+      <a href="#work">Selected work</a>
+      <a href="#experience">Operations</a>
+      <a href="#capabilities">What I do</a>
+    </div>
+    <a class="nav-cta" href="mailto:rehj.pamular@gmail.com">Get in touch</a>
+  </div>
+</nav>
+
+<header id="top" class="hero">
+  <div class="wrap">
+    <span class="eyebrow">E-commerce operations · Shopify · CRO</span>
+    <h1>I make online stores run cleanly and <em>convert better</em>.</h1>
+    <p class="hero-sub">Eight years managing the unglamorous parts of e-commerce — listings, inventory, order flows, and the systems that tie them together — so brands can sell across every channel without the backend falling apart.</p>
+    <div class="stats">
+      <div class="stat"><div class="num">8 yrs</div><div class="lab">In e-commerce</div></div>
+      <div class="stat"><div class="num">10+</div><div class="lab">Marketplaces run</div></div>
+      <div class="stat"><div class="num">Multi</div><div class="lab">Channel operations</div></div>
+    </div>
+  </div>
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-label wrap">Channels &amp; systems I keep running</div>
+    <div class="ticker-track">
+      <span class="ticker-item">Shopify</span><span class="ticker-item">Amazon Seller Central</span><span class="ticker-item">eBay</span><span class="ticker-item">Etsy</span><span class="ticker-item">Walmart</span><span class="ticker-item">Faire</span><span class="ticker-item">Wayfair</span><span class="ticker-item">Cratejoy</span><span class="ticker-item">ShipStation</span><span class="ticker-item">Sellbrite</span><span class="ticker-item">Klaviyo</span><span class="ticker-item">A+ Content</span>
+      <span class="ticker-item">Shopify</span><span class="ticker-item">Amazon Seller Central</span><span class="ticker-item">eBay</span><span class="ticker-item">Etsy</span><span class="ticker-item">Walmart</span><span class="ticker-item">Faire</span><span class="ticker-item">Wayfair</span><span class="ticker-item">Cratejoy</span><span class="ticker-item">ShipStation</span><span class="ticker-item">Sellbrite</span><span class="ticker-item">Klaviyo</span><span class="ticker-item">A+ Content</span>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap about-grid reveal">
+    <p class="lead">I work on the whole operation, not just the storefront.</p>
+    <div class="about-body">
+      <p>I'm Regine — an e-commerce operations specialist based in the Philippines. My work covers product listings and PIM, inventory syncing across channels, order and fulfillment flows, and the conversion work that turns traffic into actual sales.</p>
+      <p>Most of it sits in the backend, where things either run smoothly or quietly cost you money. I like finding the version of a process that <strong>scales</strong> — the one that cuts the repetitive admin and holds up when volume grows. I've done this for Shopify brands, Amazon sellers, Etsy shops, and multi-channel operations juggling six or seven marketplaces at once.</p>
+      <p>I bring a mix of the technical and the creative: I can build and optimize the store, fix the systems behind it, and still design the listing images and A+ content that make products sell.</p>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Selected work</span>
+      <h2>Stores I've built, rebuilt, and optimized</h2>
+      <p>A focused look at Shopify projects — from full builds to redesigns aimed at conversion.</p>
+    </div>
+
+    <div class="work-list reveal">
+      <div class="work-item">
+        <div class="work-idx">01</div>
+        <div class="work-main">
+          <h3>Optimo Performance <span class="live-dot">now Omize</span></h3>
+          <p>Full Shopify redesign built around the brand and the customer journey — reworked homepage structure, product pages, and mobile experience, plus a subscription flow. Improved conversion, average order value, and overall experience, with no paid ads behind it.</p>
+          <div class="work-tags"><span class="tag">Shopify redesign</span><span class="tag">CRO</span><span class="tag">Subscriptions</span><span class="tag">Mobile UX</span></div>
+        </div>
+        <div class="work-links">
+          <a href="https://www.omizenutra.com/" target="_blank" rel="noopener">Visit store</a>
+          <a href="https://www.amazon.com/Omize-Womens-Hormone-Support-Supplement/dp/B0G3D5CPW7/" target="_blank" rel="noopener">A+ content on Amazon</a>
+        </div>
+      </div>
+
+      <div class="work-item">
+        <div class="work-idx">02</div>
+        <div class="work-main">
+          <h3>NY Sheds Co.</h3>
+          <p>Planned and structured a feature-rich Shopify site for a shed manufacturer, including a 3D product configurator, product structure and UX planning, app-integration research, and email marketing setup.</p>
+          <div class="work-tags"><span class="tag">Shopify build</span><span class="tag">3D configurator</span><span class="tag">UX planning</span><span class="tag">Email flows</span></div>
+        </div>
+        <div class="work-links">
+          <a href="https://nyshedco.com/" target="_blank" rel="noopener">Visit store</a>
+        </div>
+      </div>
+
+      <div class="work-item">
+        <div class="work-idx">03</div>
+        <div class="work-main">
+          <h3>Unit Apparel Co.</h3>
+          <p>Built the full site and provided ongoing support — a print-on-demand platform letting teams, units, and organizations launch branded storefronts under their own URLs. Handled store management, storefront maintenance, social content, and graphic design.</p>
+          <div class="work-tags"><span class="tag">Shopify + POD</span><span class="tag">Store management</span><span class="tag">Storefront design</span><span class="tag">Social content</span></div>
+        </div>
+        <div class="work-links">
+          <a href="https://unitapparelco.com/" target="_blank" rel="noopener">Visit store</a>
+        </div>
+      </div>
+
+      <div class="work-item">
+        <div class="work-idx">04</div>
+        <div class="work-main">
+          <h3>Big Beans USA</h3>
+          <p>Built a new e-commerce store from scratch on Shopify for a specialty coffee brand — store setup, theme design, and product presentation.</p>
+          <div class="work-tags"><span class="tag">Shopify build</span><span class="tag">Theme design</span><span class="tag">Product listings</span></div>
+        </div>
+        <div class="work-links">
+          <span class="tag" style="border-color:var(--line)">Coffee / DTC</span>
+        </div>
+      </div>
+    </div>
+
+    <p class="also reveal">Also: theme customization and store work for <strong>Lunari Living</strong>, <strong>Muses of Marketing</strong>, and a full website plus social channels for <strong>GLV Technologies</strong>. Design samples available on <a href="https://drive.google.com/drive/folders/19TPpzod7pJ_RnwCfea1yOhDM614ru8t?usp=sharing" target="_blank" rel="noopener" style="color:var(--accent)">request →</a></p>
+
+    <div class="case reveal" style="margin-top:64px">
+      <span class="eyebrow">Case study</span>
+      <h3>Rebuilding Optimo's store to sell — without ad spend</h3>
+      <p>I revamped Optimo Performance's Shopify store to align with their brand and lift conversions. Reworking the storefront, product pages, and mobile experience — and adding subscriptions — improved sales, average order value, and conversion rate, all through the store itself rather than paid traffic.</p>
+      <div class="case-links">
+        <a href="https://www.omizenutra.com/" target="_blank" rel="noopener">Live store ↗</a>
+        <a href="https://www.amazon.com/Omize-Womens-Hormone-Support-Supplement/dp/B0G3D5CPW7/" target="_blank" rel="noopener">A+ content ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Operations experience</span>
+      <h2>Running multi-channel stores day to day</h2>
+      <p>Where the real work lives — inventory, orders, listings, and the systems that keep several marketplaces in sync at once.</p>
+    </div>
+
+    <div class="exp reveal">
+      <div class="exp-item">
+        <div>
+          <div class="exp-role">Senior E-commerce Management · Paladin Knight Pty Ltd</div>
+          <h3>Eroticgel <a href="https://paladinknight.com.au/" target="_blank" rel="noopener">site</a></h3>
+          <div class="exp-platforms"><span class="tag">Amazon</span><span class="tag">eBay</span><span class="tag">Shopify</span><span class="tag">Etsy</span><span class="tag">Catch</span><span class="tag">Faire</span><span class="tag">Wayfair</span></div>
+        </div>
+        <div class="exp-desc">
+          <p>Ran multi-channel operations across seven marketplaces — inventory, listings, SEO, orders, returns, and customer service — while coordinating third-party fulfillment for stock and logistics.</p>
+          <p>My biggest contribution: <strong>systemizing shipping and order flow with ShipStation</strong>, which streamlined fulfillment across every channel. Also led team onboarding and training, and wrote the B2B and branding procedures.</p>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div>
+          <div class="exp-role">E-commerce Management & Brand Store · Skincare</div>
+          <h3>Beauty by Francesca</h3>
+          <div class="exp-platforms"><span class="tag">Amazon</span><span class="tag">Shopify</span><span class="tag">Cratejoy</span></div>
+        </div>
+        <div class="exp-desc">
+          <p>Designed the <strong>Amazon Brand Store</strong> and A+ content for the skincare line, modernized the Shopify theme, and set up Cratejoy for subscriptions.</p>
+          <p>Troubleshot and optimized the <strong>Sellbrite integration</strong> so products and inventory synced correctly across channels — cutting the syncing issues that were slowing the operation down.</p>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div>
+          <div class="exp-role">E-commerce Project Manager</div>
+          <h3>Infinique Creations <a href="https://www.etsy.com/shop/infiniquecreations" target="_blank" rel="noopener">Etsy</a></h3>
+          <div class="exp-platforms"><span class="tag">Amazon</span><span class="tag">eBay</span><span class="tag">Etsy</span><span class="tag">Walmart</span></div>
+        </div>
+        <div class="exp-desc">
+          <p>Set up the company's Etsy store from the ground up — structure, listings, optimization, and workflows — and it grew into an active channel in their multi-platform mix.</p>
+          <p>Managed day-to-day operations across four marketplaces, kept inventory synced, optimized listings for organic sales, and led onboarding and training for the team.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="capabilities">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">What I do</span>
+      <h2>Where I'm most useful</h2>
+    </div>
+
+    <div class="caps reveal">
+      <div class="cap"><div class="cn">01</div><h3>Store operations & PIM</h3><p>Product enrichment, content QA, and keeping listings accurate and complete across every channel.</p></div>
+      <div class="cap"><div class="cn">02</div><h3>Inventory & order systems</h3><p>Syncing stock and orders across marketplaces with tools like ShipStation and Sellbrite.</p></div>
+      <div class="cap"><div class="cn">03</div><h3>Conversion optimization</h3><p>Homepage structure, product pages, and mobile UX aimed at turning traffic into sales.</p></div>
+      <div class="cap"><div class="cn">04</div><h3>Shopify build & design</h3><p>Full builds, redesigns, theme customization, app integration, and email flow setup.</p></div>
+      <div class="cap"><div class="cn">05</div><h3>Marketplace management</h3><p>Amazon, eBay, Etsy, Walmart, Faire and more — listings, orders, returns, and customer service.</p></div>
+      <div class="cap"><div class="cn">06</div><h3>Systems & SOPs</h3><p>Turning repetitive work into documented, scalable processes — plus team onboarding and training.</p></div>
+    </div>
+
+    <div class="tools reveal">
+      <span class="eyebrow">Tools & platforms</span>
+      <div class="tool-tags">
+        <span>Shopify</span><span>Amazon Seller Central</span><span>eBay</span><span>Etsy</span><span>Walmart</span><span>Faire</span><span>Wayfair</span><span>Shopee</span><span>Lazada</span><span>TikTok Shop</span><span>Cratejoy</span><span>ShipStation</span><span>Sellbrite</span><span>Solid Commerce</span><span>Klaviyo</span><span>Mailchimp</span><span>HubSpot</span><span>Zapier</span><span>ClickUp</span><span>Trello</span><span>Canva</span><span>Helium10</span><span>Jungle Scout</span><span>Keepa</span><span>ClickFunnels</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap reveal">
+    <span class="eyebrow">Get in touch</span>
+    <h2>Looking for someone to run your operations?</h2>
+    <p>I'm open to e-commerce operations and Shopify work — whether that's a full-time role, a project build, or ongoing store management. Tell me what you're working on.</p>
+    <div class="contact-grid">
+      <a href="mailto:rehj.pamular@gmail.com"><small>Email</small><b>rehj.pamular@gmail.com</b></a>
+      <a href="https://www.linkedin.com/in/regine-pamular" target="_blank" rel="noopener"><small>LinkedIn</small><b>/regine-pamular</b></a>
+      <a href="https://instagram.com/rehjpamular" target="_blank" rel="noopener"><small>Instagram</small><b>@rehjpamular</b></a>
+      <a href="https://facebook.com/rehj.pamular" target="_blank" rel="noopener"><small>Facebook</small><b>/rehj.pamular</b></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-inner">
+    <span>© 2026 Regine Pamular-Bolaños</span>
+    <span>E-commerce Operations & Shopify Specialist</span>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
